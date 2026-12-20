@@ -1,0 +1,25 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.log
+*.pem
+*.key
+
+# Local work and exports
+review/
+data/
+tests/results/
+tests/public/
+tests/real/
+tests/real_new/
+tests/dev/
+tests/heldout/
+labels.csv
+diamond-activity*.csv
+reviewed-samples*.json
+*.jpg
+*.jpeg
+*.heic

@@ -1,0 +1,2 @@
+# Keep Braille ASCII fixtures byte-exact, including CRLF and form feeds.
+examples/*.brf -text whitespace=cr-at-eol
