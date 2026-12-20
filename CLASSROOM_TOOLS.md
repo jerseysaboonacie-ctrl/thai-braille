@@ -6,7 +6,7 @@
 2. Check the preview. Select **เบรลล์ไทย** for Thai text, **Nemeth** or **UEB** for a math sheet, or **Studio** for the app's own formula presets. Ask which code the notetaker used if uncertain.
 3. Confirm and check the result with the student before marking. The selector beside the offline indicator lets you change the reading without changing any dots. Select **ข้อความทั่วไป** for the next ordinary page.
 
-Try [Thai](examples/thai.brf), [Nemeth](examples/nemeth.brf) or [UEB](examples/ueb.brf). The Thai file reads สวัสดี, โรงเรียน and ขอบคุณ. Both math files start with 1+2 = 3.
+Try [page 2](examples/thai.brf) or [page 4](examples/thai-page-4.brf) in Thai mode. Both files contain cells detected in [these real photos](examples/README.md). The BRF files keep the photographed line breaks and blank cells. The photo reader joins wrapped lines into paragraphs. The separate [Nemeth](examples/nemeth.brf) and [UEB](examples/ueb.brf) practice files both start with 1+2 = 3.
 
 The reader accepts six-dot [Braille ASCII](https://github.com/liblouis/liblouis/blob/master/tables/en-us-brf.dis) in .brf files and UTF-8 Unicode Braille in .brf, .brl or .txt files, up to 64 KiB. It preserves padding, line breaks and form feeds in the source. Export uses uppercase Braille ASCII and CRLF. Eight-dot cells cannot be exported as six-dot BRF. Use a notetaker's BRF export for proprietary file types.
 

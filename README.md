@@ -14,9 +14,18 @@ python3 serve_classroom.py --port 8000
 
 Open [Thai Braille on this computer](http://127.0.0.1:8000/). Keep the terminal open while using the server. For offline use, wait for the offline indicator and test a reload without internet. You can also open [the standalone page](thai_braille_studio.html) directly.
 
-## Try a file
+## Try a real braille page
 
-Choose **เปิดไฟล์เบรลล์ .brf** and open [the Thai sample](examples/thai.brf). For a math file, select the code it was written in. Try the [Nemeth](examples/nemeth.brf) and [UEB](examples/ueb.brf) examples. The math readers support a limited set of classroom expressions.
+Download a photo and choose **เลือกรูปภาพ** in the reader. You can also import the dots detected in the same photo with **เปิดไฟล์เบรลล์ .brf**. Choose **เบรลล์ไทย** for both pages.
+
+| Page | Photograph | Detected braille | Thai draft |
+|---|---|---|---|
+| 2 · Education and inclusion | [20261216_154908.jpg](examples/20261216_154908.jpg) | [thai.brf](examples/thai.brf) | [Read in Thai](examples/thai.txt) |
+| 4 · Project activities | [20261216_163352.jpg](examples/20261216_163352.jpg) | [thai-page-4.brf](examples/thai-page-4.brf) | [Read in Thai](examples/thai-page-4.txt) |
+
+[See the photos and sample readings side by side](examples/README.md). The drafts show what the reader produced and may contain mistakes.
+
+For maths, try the [Nemeth](examples/nemeth.brf) and [UEB](examples/ueb.brf) practice files. Select the matching code when importing each one.
 
 ## Student privacy
 

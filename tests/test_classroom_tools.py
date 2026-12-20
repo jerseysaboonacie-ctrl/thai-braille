@@ -49,18 +49,27 @@ try:
       const paths = (await cache.keys()).map(r=>new URL(r.url).pathname).sort();
       return paths.join(' ') === '/icon-192.png /icon-512.png /icon.svg /index.html /manifest.webmanifest' || paths;
     """)
-    for mode in ('thai', 'nemeth', 'ueb'):
-        brf = (ROOT / 'examples' / (mode + '.brf')).read_bytes().decode('ascii')
-        expected = ('สวัสดี\nโรงเรียน\nขอบคุณ' if mode == 'thai' else
-                    '1+2 = 3\n15×4 = 60\n8÷2 = 4\n8 > 2\n2 < 3\n7−4 = 3\n1⁄2\nx²+1')
-        check('example file ' + mode, """
+    def check_brf(label, mode, brf, expected, photo=False):
+        check(label, r"""
           const brf = %s;
           openDroppedBrf(new File([brf], 'test.brf'));
           for(let n=0;n<50 && toolEl('brfApply').disabled;n++) await new Promise(r=>setTimeout(r,10));
           toolEl('brfReadingMode').value=%s; toolEl('brfApply').click();
-          return readingText.trim() === %s &&
+          // Photo drafts join wrapped lines. Always check the BRF layout byte for byte.
+          const text = %s ? readingText.replace(/\s/g, '') : readingText.trim();
+          return text === %s &&
             unicodeBrailleToBrfAscii(toolEl('mainInputTextarea').value) === brf || readingText;
-        """ % (json.dumps(brf), json.dumps('math' if mode == 'nemeth' else mode), json.dumps(expected)))
+        """ % (json.dumps(brf), json.dumps(mode), json.dumps(photo), json.dumps(expected)))
+
+    check_brf('short Thai phrases', 'thai', 'SW>SD2\r\nIR]FR2YN\r\nKOVUC,N\r\n', 'สวัสดี\nโรงเรียน\nขอบคุณ')
+    examples = ROOT / 'examples'
+    for name in ('thai', 'thai-page-4'):
+        brf = (examples / (name + '.brf')).read_bytes().decode('ascii')
+        draft = (examples / (name + '.txt')).read_text(encoding='utf-8')
+        check_brf('photo export ' + name, 'thai', brf, ''.join(draft.split()), photo=True)
+    for name, mode in [('nemeth', 'math'), ('ueb', 'ueb')]:
+        brf = (examples / (name + '.brf')).read_bytes().decode('ascii')
+        check_brf('example file ' + name, mode, brf, '1+2 = 3\n15×4 = 60\n8÷2 = 4\n8 > 2\n2 < 3\n7−4 = 3\n1⁄2\nx²+1')
     check('Nemeth numbers, signs, fractions, powers, grouping and review markers', r"""
       const pairs = [['#1+2 .K #3','1+2 = 3'],['#15@*4 .K #60','15×4 = 60'],
         ['#8./2 .K #4','8÷2 = 4'],['?1/2#','1⁄2'],['?1_/2#','1/2'],['?A+B/C#','(a+b)⁄c'],
